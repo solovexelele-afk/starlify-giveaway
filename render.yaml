@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: starlify-giveaway
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /
+    envVars:
+      - {key: BOT_TOKEN, sync: false}
+      - {key: DATABASE_URL, sync: false}
