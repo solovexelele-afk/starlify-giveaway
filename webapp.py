@@ -202,8 +202,8 @@ async def proof(request: web.Request):
                     for i, w in enumerate(await core.winners(drop["id"]), 1)) or "<div class='row'>Победителей нет</div>"
     page = (f"<!doctype html><html lang='ru'><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'><title>Итоги №{drop['id']}</title>"
-            f"<link rel='stylesheet' href='/app/style.css'><main><h1>Розыгрыш №{drop['id']}</h1>"
-            f"<div class='list'>{facts}</div><h2>Победители</h2><div class='list'>{names}</div>"
+            f"<link rel='stylesheet' href='/app/style.css'><main class='view'><h1>Розыгрыш №{drop['id']}</h1>"
+            f"<div class='group'>{facts}</div><h2>Победители</h2><div class='group'>{names}</div>"
             f"<p class='muted center'>Победители выбраны случайно (генератор операционной системы), "
             f"подписка перепроверена в момент выбора.</p></main></html>")
     return web.Response(text=page, content_type="text/html")

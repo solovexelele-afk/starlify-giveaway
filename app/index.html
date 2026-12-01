@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Starlify Giveaway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app/style.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <main id="view"><p class="muted center">Загружаю…</p></main>
-<nav id="tabs">
-  <button data-tab="joined">Участвую</button>
-  <button data-tab="mine">Мои</button>
-  <button data-tab="create">Создать</button>
-</nav>
+<div class="dock"><nav id="tabs" class="pill-nav"><i></i>
+  <button data-tab="joined"><svg viewBox="0 0 24 24"><path d='M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z'/></svg>Участвую</button>
+  <button data-tab="mine"><svg viewBox="0 0 24 24"><path d='M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10 3 8 4s0 3 4 3zm0 0s2-4 4-3 0 3-4 3z'/></svg>Мои</button>
+  <button data-tab="create"><svg viewBox="0 0 24 24"><path d='M12 5v14M5 12h14'/></svg>Создать</button>
+</nav></div>
 <div id="toast" role="status"></div>
 <script src="/app/app.js"></script>
 </body>
