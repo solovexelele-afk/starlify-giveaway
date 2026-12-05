@@ -229,11 +229,17 @@ async def api(request: web.Request):
         return web.json_response({"error": "Не получилось, попробуйте ещё раз"}, status=500)
 
 
+CSP = ("default-src 'none'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self'; "
+       "base-uri 'none'; form-action 'none'")
+
+
 async def static(request: web.Request):
     name = request.match_info.get("name") or "index.html"
     if name not in ("index.html", "app.js", "style.css"):
         raise web.HTTPNotFound()
-    return web.FileResponse(STATIC / name, headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"})
+    return web.FileResponse(STATIC / name, headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff",
+                                                    "Referrer-Policy": "no-referrer", "Content-Security-Policy": CSP})
 
 
 def build(bot):
